@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VoiceShield AI — Pitch Deck</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #172b3b; }
+.slide { width: 1280px; height: 720px; padding: 52px 70px 44px; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: #ffffff; }
+.slide:last-child { page-break-after: auto; break-after: auto; }
+.slide::before { content: ""; position: absolute; left: 0; top: 0; width: 12px; height: 100%; background: #14b8a6; }
+.kicker { color: #0f766e; font-size: 15px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 8px; }
+h1 { font-size: 60px; line-height: 1.05; margin: 0; letter-spacing: -0.03em; }
+h2 { font-size: 38px; line-height: 1.15; margin: 0 0 22px; letter-spacing: -0.02em; color: #102535; }
+h3 { font-size: 21px; margin: 0 0 6px; color: #0f766e; }
+p, li { font-size: 21px; line-height: 1.42; margin: 0 0 8px; }
+ul { margin: 0; padding-left: 24px; }
+li { margin-bottom: 9px; }
+.small { font-size: 16px; color: #4b586b; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { border: 1px solid #d7e0e8; border-radius: 14px; padding: 18px 20px; background: #f8fafc; }
+.card p, .card li { font-size: 18px; }
+.warn { border-color: #f0c36d; background: #fff6e0; color: #5c3b00; }
+.dark { background: #102535; color: #ecf4f7; }
+.dark::before { background: #42d4c3; }
+.dark h1, .dark h2 { color: #ffffff; }
+.dark .kicker { color: #42d4c3; }
+.dark p, .dark li { color: #dbe7ec; }
+.step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+.num { flex: 0 0 38px; height: 38px; border-radius: 10px; background: #102535; color: #42d4c3; font-weight: 800; display: grid; place-items: center; font-size: 18px; }
+.foot { position: absolute; left: 70px; right: 70px; bottom: 18px; display: flex; justify-content: space-between; font-size: 12px; color: #667085; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+th, td { border: 1px solid #d7e0e8; padding: 8px 12px; text-align: left; vertical-align: top; }
+th { background: #eef4f7; }
+.tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; background: #e8f8f6; color: #0f766e; }
+.tag.amber { background: #fff6e0; color: #7a4f01; }
+</style>
+</head>
+<body>
+
+<section class="slide dark">
+  <p class="kicker">Theme: Everyday access for all</p>
+  <h1 style="margin-top:130px">VoiceShield AI</h1>
+  <p style="font-size:30px; margin-top:22px; max-width:900px">Speak a hazard. Be heard. A voice-first way for workers to report workplace hazards, and for managers to act on them.</p>
+  <p style="margin-top:40px">Voice-first workplace hazard reporting and safety intelligence for Indian factories, with future applicability across industries.</p>
+  <p class="small" style="color:#9db1bd; margin-top:50px">Working prototype · Scaler × Wispr Flow Build for Bharat, Round 2 · Prototype, not production-ready</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">1 · The problem</p>
+  <h2>Hazards are seen first by workers, but reported last</h2>
+  <ul>
+    <li>Workers on the floor notice oil leaks, damaged guards and unsafe equipment before anyone else.</li>
+    <li>Reporting usually means a paper form, a register or a verbal message to a supervisor, so details are lost or delayed.</li>
+    <li>Forms assume comfort with typing and with one written language, which excludes many workers.</li>
+    <li>Managers receive reports late, unstructured and with no consistent record of what was done about them.</li>
+  </ul>
+  <div class="card warn" style="margin-top:22px"><p><b>Accuracy note:</b> these are well-known reporting frictions described qualitatively. We have not run a field survey, and we make no quantitative claim about how often reports are missed.</p></div>
+  <div class="foot"><span>VoiceShield AI</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">2 · Who is affected</p>
+  <h2>Target users and affected population</h2>
+  <div class="grid3">
+    <div class="card"><h3>Shop-floor workers</h3><p>Operators, helpers and technicians who spot hazards and need a fast, low-friction way to say what happened, in their own words.</p></div>
+    <div class="card"><h3>Supervisors and safety managers</h3><p>People who must triage, assign and close hazards, and keep an auditable record.</p></div>
+    <div class="card"><h3>Employers</h3><p>Factories that want earlier visibility of hazards and a consistent follow-up record.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px">
+    <p><b>Scale (sourced):</b> India's Annual Survey of Industries 2024-25 reports about 2.67 lakh registered factories and about 2.10 crore persons engaged in registered manufacturing (MoSPI / PIB press release, PRID 2316981).</p>
+    <p class="small">This counts registered manufacturing only. It excludes informal and non-manufacturing workplaces.</p>
+  </div>
+  <div class="foot"><span>VoiceShield AI</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">3 · Why current methods fail</p>
+  <h2>Why existing reporting methods fall short</h2>
+  <table>
+    <tr><th>Method</th><th>Typical weakness</th></tr>
+    <tr><td>Paper forms and registers</td><td>Slow, easy to skip, hard to search, no status tracking</td></tr>
+    <tr><td>Verbal report to a supervisor</td><td>No record; details depend on memory; no follow-up trail</td></tr>
+    <tr><td>Typed web or app forms</td><td>Typing and language barriers; long forms discourage use</td></tr>
+    <tr><td>Generic messaging groups</td><td>Unstructured; reports are buried; no ownership or closure</td></tr>
+  </table>
+  <p class="small" style="margin-top:16px">Qualitative comparison by the team; not based on a formal study.</p>
+  <div class="foot"><span>VoiceShield AI</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">4 · The solution</p>
+  <h2>Voice-first reporting, structured for action</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><b>Speak or type</b> the incident in the worker's own words.</li>
+        <li><b>Editable transcript.</b> The worker reviews and corrects the text before confirming.</li>
+        <li><b>AI-assisted understanding</b> suggests a summary, hazard category, evidence and clarifying questions.</li>
+        <li><b>Human decision.</b> Risk suggestions never approve or close an incident.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why voice-first</h3>
+      <p>Speaking removes the typing barrier and lets workers report in the language they use every day. The app offers English, Hindi and Marathi locale options among others.</p>
+      <p class="small">Voice depends on the browser's speech recognition. Typed input is always available.</p>
+    </div>
+  </div>
+  <div class="foot"><span>VoiceShield AI</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">5 · Worker journey</p>
+  <h2>Worker journey: four steps</h2>
+  <div class="step"><div class="num">1</div><div><h3>Tell us what happened</h3><p>Tap the microphone or type. Choose the display language and speech locale.</p></div></div>
+  <div class="step"><div class="num">2</div><div><h3>Review the AI understanding</h3><p>See a suggested summary, category, evidence and questions. Edit the transcript if needed.</p></div></div>
+  <div class="step"><div class="num">3</div><div><h3>Add optional context and confirm</h3><p>Department, team, location, equipment; report anonymously or include a name; tick the confirmation box.</p></div></div>
+  <div class="step"><div class="num">4</div><div><h3>Submit and receive a reference</h3><p>The worker gets the real incident reference, for example <b>VS-DEMO-MAIN-2026-000001</b>.</p></div></div>
+  <div class="foot"><span>VoiceShield AI</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">6 · Manager journey</p>
+  <h2>Manager journey: see, decide, act</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><b>Overview dashboard:</b> total incidents, open incidents, critical suggested risk, open corrective actions.</li>
+        <li><b>Incident list</b> with search, filters and pagination.</li>
+        <li><b>Incident detail:</b> transcript, suggested category and risk, department and team, history timeline.</li>
+        <li><b>Update status</b> using a controlled set of transitions.</li>
+        <li><b>Create corrective actions</b> with instructions, team and deadline, then update their status.</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h3 style="color:#7a4f01">Disclosure</h3>
+      <p>The Manager Portal is an <b>unauthenticated demo</b>. Authentication and role-based authorization are <b>not implemented</b>. It uses a fixed demo organization and worksite. This is shown in the product itself.</p>
+    </div>
+  </div>
+  <div class="foot"><span>VoiceShield AI</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">7 · AI-assisted incident understanding</p>
+  <h2>What the AI does, and what it does not</h2>
+  <div class="grid2">
+    <div class="card"><h3>With a Gemini API key</h3>
+      <ul>
+        <li>The server asks Gemini for a structured analysis: summary, hazard category suggestions, evidence, a suggested risk level and clarification questions.</li>
+        <li>Output is validated; invalid output falls back safely.</li>
+        <li>Results are labelled as provider-generated.</li>
+      </ul></div>
+    <div class="card"><h3>Without a key, or on any provider error</h3>
+      <ul>
+        <li>A rule-based fallback uses phrase matching to suggest categories and evidence, and to ask questions.</li>
+        <li>Risk is shown honestly as <b>Unassessed</b>.</li>
+        <li>The UI states: "AI unavailable. These suggestions are rule-based and require human review."</li>
+      </ul></div>
+  </div>
+  <p class="small" style="margin-top:14px">Gemini is optional. The application starts and works end to end without a key.</p>
+  <div class="foot"><span>VoiceShield AI</span><span>8</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">8 · Human in the loop</p>
+  <h2>People make the safety decisions</h2>
+  <ul>
+    <li>Every AI result carries "Human review required"; any risk suggestion needs verification by a qualified person.</li>
+    <li>The dashboard labels AI risk as "AI suggestion · not manager-approved".</li>
+    <li>Risk suggestions cannot approve or close an incident. Status changes are made only by a manager.</li>
+    <li>Uncertainty is surfaced to the user rather than hidden, and the worker's transcript is preserved.</li>
+  </ul>
+  <div class="card" style="margin-top:20px"><p><b>Emergency notice:</b> if anyone is in immediate danger, follow your workplace emergency procedure immediately. VoiceShield AI is not an emergency alert system.</p></div>
+  <div class="foot"><span>VoiceShield AI</span><span>9</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">9 · Corrective actions</p>
+  <h2>From report to closed loop</h2>
+  <div class="grid4">
+    <div class="card"><h3>1 · Report</h3><p>Incident created with status New and a first history entry.</p></div>
+    <div class="card"><h3>2 · Triage</h3><p>Manager moves status along allowed transitions.</p></div>
+    <div class="card"><h3>3 · Act</h3><p>Create corrective actions with instructions, an assigned team and a deadline.</p></div>
+    <div class="card"><h3>4 · Audit</h3><p>Changes are written to the incident history timeline.</p></div>
+  </div>
+  <p style="margin-top:22px">Corrective-action status is tracked separately from incident status; the manager decides when an incident is resolved.</p>
+  <p class="small">History entries use a placeholder "Unauthenticated Demo Manager" actor, since real user identity is not implemented yet.</p>
+  <div class="foot"><span>VoiceShield AI</span><span>10</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">10 · Architecture</p>
+  <h2>System architecture and technology stack</h2>
+  <div class="grid3">
+    <div class="card"><h3>Client</h3><p>React 19, Vite 8, React Router. Browser Web Speech API for voice. Served by nginx in Docker.</p></div>
+    <div class="card"><h3>Server</h3><p>Node.js with Express 5 (CommonJS), Zod validation, Helmet and CORS. Layered routes, services and repositories.</p></div>
+    <div class="card"><h3>Data</h3><p>SQLite via Node's built-in node:sqlite, with forward-only migrations run at startup.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3>AI</h3><p>Optional Google Gemini, called from the server only. Rule-based fallback otherwise. The API key never reaches the browser.</p></div>
+    <div class="card"><h3>Deployment</h3><p>Docker Compose with two services (api and web) and a named volume for SQLite data. Same-origin /api proxy. Compose file written but not yet run.</p></div>
+  </div>
+  <p class="small" style="margin-top:12px">Flow: browser → nginx or Vite proxy → Express API → SQLite, with an optional server-side call to Gemini.</p>
+  <div class="foot"><span>VoiceShield AI</span><span>11</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">11 · Evidence</p>
+  <h2>What works today, and how it was checked</h2>
+  <div class="grid2">
+    <div class="card"><h3>Manually verified by the team</h3>
+      <ul>
+        <li>Browser microphone input and editable transcript</li>
+        <li>AI-assisted understanding and submission with a reference (VS-DEMO-MAIN-2026-000001)</li>
+        <li>Manager list and detail, status update, corrective action create and update, audit history</li>
+      </ul></div>
+    <div class="card"><h3>Automated checks</h3>
+      <ul>
+        <li>Server: 86 in-memory tests passing, including a worker-to-manager API workflow</li>
+        <li>Client: 22 tests, lint and production build passing</li>
+        <li>No Gemini key: server started on a temporary database; health, Worker and Manager pages and the fallback label checked</li>
+      </ul></div>
+  </div>
+  <div class="card warn" style="margin-top:18px"><p><b>Not verified:</b> Docker runtime, real-world load, and accuracy of AI risk suggestions. No pilot or user study has been run.</p></div>
+  <div class="foot"><span>VoiceShield AI</span><span>12</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">12 · Market</p>
+  <h2>Addressable market: sourced facts and labelled assumptions</h2>
+  <table>
+    <tr><th>Item</th><th>Value</th><th>Status</th></tr>
+    <tr><td>Registered factories in India (ASI 2024-25)</td><td>about 2.67 lakh</td><td><span class="tag">Sourced: MoSPI / PIB</span></td></tr>
+    <tr><td>Persons engaged in registered manufacturing</td><td>about 2.10 crore</td><td><span class="tag">Sourced: MoSPI / PIB</span></td></tr>
+    <tr><td>Share of factories that need or buy a digital hazard-reporting tool</td><td>Unknown</td><td><span class="tag amber">Assumption: not validated</span></td></tr>
+    <tr><td>Price per site</td><td>Not set</td><td><span class="tag amber">Assumption: not validated</span></td></tr>
+  </table>
+  <div class="card" style="margin-top:18px"><p><b>How we would size it:</b> market = factories × adoption share × price per site per year. Adoption and price are unvalidated, so we publish <b>no revenue or market-value figure</b>.</p></div>
+  <p class="small" style="margin-top:10px">Source: Press Information Bureau, ASI 2024-25 release (pib.gov.in, PRID 2316981); MoSPI ASI 2024-25 factsheet.</p>
+  <div class="foot"><span>VoiceShield AI</span><span>13</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">13 · Business and go-to-market</p>
+  <h2>Business model and go-to-market (plan, not traction)</h2>
+  <div class="grid2">
+    <div class="card"><h3>Hypotheses to test</h3>
+      <ul>
+        <li>Per-site subscription for factories, possibly tiered.</li>
+        <li>Start with mid-size manufacturing sites that track incidents manually.</li>
+        <li>Reach sites through safety consultants and industry associations.</li>
+      </ul></div>
+    <div class="card"><h3>Next validation steps</h3>
+      <ul>
+        <li>Interview safety officers and workers.</li>
+        <li>Run a supervised pilot at one site; measure reports filed and time to first action.</li>
+        <li>Test willingness to pay before setting prices.</li>
+      </ul></div>
+  </div>
+  <div class="card warn" style="margin-top:18px"><p><b>No customers, revenue, partnerships, pilots or deployments exist today.</b> Everything on this slide is a hypothesis.</p></div>
+  <div class="foot"><span>VoiceShield AI</span><span>14</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">14 · Dependencies and risks</p>
+  <h2>Third-party dependencies, availability and cost risks</h2>
+  <table>
+    <tr><th>Dependency</th><th>Risk</th><th>Mitigation in the prototype</th></tr>
+    <tr><td>Browser speech recognition (Web Speech API)</td><td>Support varies by browser; may rely on a vendor's cloud service; language coverage not guaranteed</td><td>Typed input always available; clear error states</td></tr>
+    <tr><td>Google Gemini API</td><td>Requires an API key; usage may incur cost; rate limits and outages</td><td>Optional; rule-based fallback</td></tr>
+    <tr><td>Node.js, Express, React, SQLite</td><td>Version drift; SQLite suits a single server, not heavy concurrency</td><td>Lockfiles; migrations; room to move to a server database later</td></tr>
+  </table>
+  <div class="foot"><span>VoiceShield AI</span><span>15</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">15 · Privacy, security, responsible AI</p>
+  <h2>Privacy, security and responsible AI</h2>
+  <div class="grid2">
+    <ul>
+      <li>Workers can report <b>anonymously</b> or include a name.</li>
+      <li>API keys are read from the server environment only, never sent to the browser or stored in source.</li>
+      <li>Input validation, Helmet security headers and an explicit CORS allow-list are in place.</li>
+      <li>AI output is stored as a suggestion with its provider, separate from the worker's words.</li>
+    </ul>
+    <div class="card warn">
+      <h3 style="color:#7a4f01">Current gaps</h3>
+      <ul>
+        <li>No manager authentication or role-based authorization yet.</li>
+        <li>With Gemini enabled, transcripts are sent to Google's API; sites must review this against their data policies.</li>
+        <li>No security audit has been performed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>VoiceShield AI</span><span>16</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">16 · Limitations and roadmap</p>
+  <h2>Current limitations and roadmap</h2>
+  <div class="grid2">
+    <div class="card"><h3>Limitations today</h3>
+      <ul>
+        <li>Prototype, not production-ready</li>
+        <li>No authentication or role-based access</li>
+        <li>No recurrence detection, analytics, critical alerts or photo upload</li>
+        <li>Risk is "Unassessed" without Gemini</li>
+        <li>Single-site demo configuration</li>
+      </ul></div>
+    <div class="card"><h3>Roadmap (not committed)</h3>
+      <ul>
+        <li>OpenID Connect sign-in and role-based access (database groundwork exists; login is not enabled)</li>
+        <li>Recurrence detection and trend analytics</li>
+        <li>Photo evidence and notifications</li>
+        <li>Wider language coverage tested with real workers</li>
+        <li>Pilot at a real site</li>
+      </ul></div>
+  </div>
+  <div class="foot"><span>VoiceShield AI</span><span>17</span></div>
+</section>
+
+<section class="slide dark">
+  <p class="kicker">Closing</p>
+  <h1 style="margin-top:120px; font-size:52px">Every workplace voice matters.</h1>
+  <p style="font-size:26px; margin-top:26px; max-width:900px">Everyday access for all: any worker can report a hazard by speaking, and any manager can see it, act on it and keep a record.</p>
+  <p style="margin-top:36px">A working prototype, built honestly: voice in, human judgment on top, a clear audit trail.</p>
+  <p class="small" style="color:#9db1bd; margin-top:46px">VoiceShield AI · MIT licensed · Prototype for evaluation, not production use</p>
+</section>
+
+</body>
+</html>
